@@ -4,35 +4,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Intelligence Dashboard</title>
-
+<title>Business Intelligence | Executive Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 :root {
-    --bg: #0b1220;
-    --panel: #131f32;
-    --panel2: #18273c;
-    --text: #edf3fb;
-    --muted: #94a7bd;
-    --teal: #36d6c3;
-    --blue: #5b9cff;
-    --orange: #ffb45e;
-    --red: #ff7185;
-    --border: rgba(255,255,255,.08);
+    --bg: #080d19;
+    --panel: #101a2c;
+    --panel2: #142239;
+    --panel3: #192b43;
+    --text: #edf5ff;
+    --muted: #8499b5;
+    --cyan: #38e1d0;
+    --blue: #579bff;
+    --purple: #a78bfa;
+    --orange: #ffb65c;
+    --pink: #ff6f9f;
+    --green: #54e6a5;
+    --border: rgba(143,180,225,.13);
+    --glow: 0 0 24px rgba(56,225,208,.09);
 }
 
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(34,91,151,.18), transparent 38%),
+        radial-gradient(ellipse at 90% 12%, rgba(115,69,180,.12), transparent 32%),
+        var(--bg);
     color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
 }
 
 .container {
-    max-width: 1500px;
+    max-width: 1600px;
     margin: auto;
     padding: 30px;
 }
@@ -41,99 +48,210 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
     flex-wrap: wrap;
-    margin-bottom: 30px;
+    gap: 20px;
+    padding: 8px 0 26px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--cyan);
+    font-size: 23px;
+    font-weight: 800;
+    background: linear-gradient(135deg, rgba(56,225,208,.18), rgba(87,155,255,.12));
+    border: 1px solid rgba(56,225,208,.35);
+    box-shadow: 0 0 25px rgba(56,225,208,.12);
 }
 
 .eyebrow {
-    color: var(--teal);
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: bold;
 }
 
 h1 {
-    font-size: 30px;
-    margin: 8px 0;
+    margin: 5px 0 4px;
+    font-size: clamp(23px, 3vw, 32px);
+    letter-spacing: -.8px;
 }
 
 .subtitle {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .header-right {
     text-align: right;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 select {
     background: var(--panel2);
-    border: 1px solid var(--border);
-    color: white;
-    padding: 11px 15px;
-    border-radius: 8px;
+    border: 1px solid rgba(87,155,255,.35);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 9px;
     margin-top: 8px;
-    min-width: 150px;
+    min-width: 155px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(56,225,208,.1);
 }
 
 .section-heading {
-    margin: 28px 0 14px;
-    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 15px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.section-heading:before {
+    content: "";
+    width: 4px;
+    height: 17px;
+    border-radius: 4px;
+    background: linear-gradient(var(--cyan), var(--blue));
+    box-shadow: 0 0 12px rgba(56,225,208,.5);
 }
 
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 15px;
 }
 
 .card {
-    background: var(--panel);
+    background: linear-gradient(145deg, rgba(20,34,57,.97), rgba(13,23,40,.98));
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 15px;
     padding: 20px;
     min-width: 0;
+    box-shadow: var(--glow);
+    position: relative;
+    overflow: hidden;
+}
+
+.kpi-card:after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -45px;
+    top: -50px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .10;
+    filter: blur(25px);
+}
+
+.kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .kpi-label {
     color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 13px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.kpi-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    font-size: 15px;
 }
 
 .kpi-value {
-    font-size: 27px;
-    font-weight: bold;
-    letter-spacing: -.5px;
+    margin-top: 15px;
+    font-size: clamp(21px, 2.2vw, 29px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+    color: var(--text);
+    overflow-wrap: anywhere;
 }
 
 .kpi-note {
     color: var(--muted);
-    font-size: 11px;
-    margin-top: 10px;
+    font-size: 10px;
+    margin-top: 8px;
 }
 
 .chart-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.4fr 1fr;
     gap: 16px;
 }
 
 .chart-card {
-    height: 340px;
+    min-height: 365px;
+    padding: 21px;
 }
 
-.chart-card h3, .table-card h3 {
-    font-size: 14px;
-    margin: 0 0 18px;
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.chart-heading h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.chart-subtitle {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.chart-tag {
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: var(--cyan);
+    background: rgba(56,225,208,.08);
+    border: 1px solid rgba(56,225,208,.2);
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .chart-wrap {
-    height: 265px;
+    height: 280px;
     position: relative;
 }
 
@@ -144,16 +262,23 @@ select {
     margin-top: 16px;
 }
 
+.table-card h3 {
+    margin: 0 0 18px;
+    font-size: 13px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 11px;
 }
 
 th {
     color: var(--muted);
     text-align: left;
-    font-weight: normal;
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
     padding: 12px 8px;
     border-bottom: 1px solid var(--border);
 }
@@ -165,37 +290,56 @@ td {
 
 tr:last-child td { border-bottom: none; }
 
-.positive { color: var(--teal); }
+.positive { color: var(--green); }
 .warning { color: var(--orange); }
-.negative { color: var(--red); }
+.negative { color: var(--pink); }
 
 .insight {
+    display: flex;
+    gap: 11px;
     padding: 13px 0;
     border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 11px;
+    line-height: 1.65;
+    color: #c4d2e5;
 }
 
 .insight:last-child { border-bottom: none; }
 
-.insight strong {
-    color: var(--teal);
+.insight-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
 }
+
+.insight strong { color: var(--cyan); }
 
 .status {
     margin-top: 20px;
-    padding: 12px 15px;
-    background: var(--panel);
-    border-radius: 8px;
+    padding: 13px 16px;
+    background: rgba(16,26,44,.85);
+    border: 1px solid var(--border);
+    border-radius: 10px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
+}
+
+.status:before {
+    content: "●";
+    color: var(--green);
+    margin-right: 9px;
 }
 
 footer {
     text-align: center;
-    color: var(--muted);
-    font-size: 11px;
+    color: #60748e;
+    font-size: 10px;
     padding: 30px 0 10px;
+    letter-spacing: .3px;
 }
 
 @media(max-width: 950px) {
@@ -204,14 +348,16 @@ footer {
 }
 
 @media(max-width: 550px) {
-    .container { padding: 17px; }
-    h1 { font-size: 23px; }
-    .kpi-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .container { padding: 16px; }
+    header { align-items: flex-start; }
+    .header-right { text-align: left; }
+    .kpi-grid { gap: 9px; }
     .card { padding: 14px; }
     .kpi-value { font-size: 20px; }
-    .chart-card { height: 320px; }
-    .header-right { text-align: left; }
+    .chart-card { min-height: 345px; }
+    .chart-wrap { height: 265px; }
     table { font-size: 10px; }
+    td { padding: 11px 5px; }
 }
 </style>
 </head>
@@ -220,10 +366,13 @@ footer {
 <div class="container">
 
 <header>
-    <div>
-        <div class="eyebrow">Business Intelligence & Analytics</div>
-        <h1>Executive Performance Dashboard</h1>
-        <div class="subtitle">Sales, profitability, customer enquiries and invoice performance</div>
+    <div class="brand">
+        <div class="brand-mark">⌁</div>
+        <div>
+            <div class="eyebrow">Business Intelligence & Analytics</div>
+            <h1>Executive Performance Dashboard</h1>
+            <div class="subtitle">Sales, profitability, customer enquiries and financial performance</div>
+        </div>
     </div>
 
     <div class="header-right">
@@ -237,50 +386,50 @@ footer {
 <h2 class="section-heading">Business performance overview</h2>
 
 <div class="kpi-grid">
-    <div class="card">
-        <div class="kpi-label">Total Revenue</div>
+    <div class="card kpi-card" style="--accent:#38e1d0">
+        <div class="kpi-top"><div class="kpi-label">Total Revenue</div><div class="kpi-icon">↗</div></div>
         <div class="kpi-value" id="revenue">Loading...</div>
         <div class="kpi-note">Sales transaction revenue</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Gross Profit</div>
+    <div class="card kpi-card" style="--accent:#54e6a5">
+        <div class="kpi-top"><div class="kpi-label">Gross Profit</div><div class="kpi-icon">◆</div></div>
         <div class="kpi-value positive" id="profit">Loading...</div>
         <div class="kpi-note">Revenue less product costs</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Profit Margin</div>
+    <div class="card kpi-card" style="--accent:#a78bfa">
+        <div class="kpi-top"><div class="kpi-label">Profit Margin</div><div class="kpi-icon">%</div></div>
         <div class="kpi-value" id="margin">Loading...</div>
         <div class="kpi-note">Gross profit as a percentage of revenue</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Units Sold</div>
+    <div class="card kpi-card" style="--accent:#579bff">
+        <div class="kpi-top"><div class="kpi-label">Units Sold</div><div class="kpi-icon">▤</div></div>
         <div class="kpi-value" id="units">Loading...</div>
         <div class="kpi-note">Total quantity sold</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Customer Enquiries</div>
+    <div class="card kpi-card" style="--accent:#ffb65c">
+        <div class="kpi-top"><div class="kpi-label">Customer Enquiries</div><div class="kpi-icon">◎</div></div>
         <div class="kpi-value" id="enquiries">Loading...</div>
         <div class="kpi-note">Recorded customer enquiries</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Enquiry Conversion</div>
+    <div class="card kpi-card" style="--accent:#38e1d0">
+        <div class="kpi-top"><div class="kpi-label">Enquiry Conversion</div><div class="kpi-icon">⇧</div></div>
         <div class="kpi-value" id="conversion">Loading...</div>
         <div class="kpi-note">Enquiries converted into sales</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Invoice Value</div>
+    <div class="card kpi-card" style="--accent:#579bff">
+        <div class="kpi-top"><div class="kpi-label">Invoice Value</div><div class="kpi-icon">▣</div></div>
         <div class="kpi-value" id="invoiceValue">Loading...</div>
         <div class="kpi-note">Total recorded invoice amount</div>
     </div>
 
-    <div class="card">
-        <div class="kpi-label">Outstanding Balance</div>
+    <div class="card kpi-card" style="--accent:#ffb65c">
+        <div class="kpi-top"><div class="kpi-label">Outstanding Balance</div><div class="kpi-icon">◷</div></div>
         <div class="kpi-value warning" id="outstanding">Loading...</div>
         <div class="kpi-note">Unpaid invoice balances</div>
     </div>
@@ -290,14 +439,26 @@ footer {
 
 <div class="chart-grid">
     <div class="card chart-card">
-        <h3>Monthly Revenue & Gross Profit</h3>
+        <div class="chart-heading">
+            <div>
+                <h3>Revenue & Gross Profit Trend</h3>
+                <div class="chart-subtitle">Monthly financial performance · ZAR</div>
+            </div>
+            <span class="chart-tag">TREND ANALYSIS</span>
+        </div>
         <div class="chart-wrap">
             <canvas id="revenueChart"></canvas>
         </div>
     </div>
 
     <div class="card chart-card">
-        <h3>Revenue by Product</h3>
+        <div class="chart-heading">
+            <div>
+                <h3>Revenue by Product</h3>
+                <div class="chart-subtitle">Product-level revenue comparison</div>
+            </div>
+            <span class="chart-tag">PRODUCT MIX</span>
+        </div>
         <div class="chart-wrap">
             <canvas id="productChart"></canvas>
         </div>
@@ -308,14 +469,26 @@ footer {
 
 <div class="chart-grid">
     <div class="card chart-card">
-        <h3>Customer Enquiry Outcomes</h3>
+        <div class="chart-heading">
+            <div>
+                <h3>Customer Enquiry Outcomes</h3>
+                <div class="chart-subtitle">Distribution of recorded enquiry results</div>
+            </div>
+            <span class="chart-tag">CUSTOMER ACTIVITY</span>
+        </div>
         <div class="chart-wrap">
             <canvas id="enquiryChart"></canvas>
         </div>
     </div>
 
     <div class="card chart-card">
-        <h3>Invoice Payment Status</h3>
+        <div class="chart-heading">
+            <div>
+                <h3>Invoice Payment Status</h3>
+                <div class="chart-subtitle">Invoice value by payment status</div>
+            </div>
+            <span class="chart-tag">RECEIVABLES</span>
+        </div>
         <div class="chart-wrap">
             <canvas id="invoiceChart"></canvas>
         </div>
@@ -348,12 +521,10 @@ footer {
     </div>
 </div>
 
-<div class="status" id="status">
-    Loading business data...
-</div>
+<div class="status" id="status">Loading business data...</div>
 
 <footer>
-    Business Intelligence & Analytics Demonstration · Fictional business dataset
+    BUSINESS INTELLIGENCE & ANALYTICS DEMONSTRATION · FICTIONAL BUSINESS DATASET
     <br><br>
     © Cindy Swigelaar
 </footer>
@@ -365,6 +536,23 @@ const MONTHS = [
     "Jan","Feb","Mar","Apr","May","Jun",
     "Jul","Aug","Sep","Oct","Nov","Dec"
 ];
+
+const PALETTE = [
+    "#38e1d0",
+    "#579bff",
+    "#ffb65c",
+    "#a78bfa",
+    "#ff6f9f",
+    "#54e6a5"
+];
+
+const PRODUCT_COLORS = {
+    "Workshop Consumables Pack": "#38e1d0",
+    "Safety Equipment Kit": "#579bff",
+    "Maintenance Tool Set": "#ffb65c",
+    "Replacement Parts Bundle": "#a78bfa",
+    "Cleaning Supplies Case": "#ff6f9f"
+};
 
 const money = value =>
     new Intl.NumberFormat("en-ZA", {
@@ -385,11 +573,9 @@ function parseCSV(text) {
     return lines.slice(1).filter(line => line.trim()).map(line => {
         const values = line.split(",");
         const row = {};
-
         headers.forEach((header, index) => {
             row[header] = (values[index] || "").trim();
         });
-
         return row;
     });
 }
@@ -413,7 +599,6 @@ function getMonth(row, dateField) {
             return MONTHS[date.getMonth()];
         }
     }
-
     return "";
 }
 
@@ -423,13 +608,11 @@ function sum(rows, field) {
 
 function groupBy(rows, keyFunction, valueFunction) {
     const result = {};
-
     rows.forEach(row => {
         const key = keyFunction(row);
         if (!key) return;
         result[key] = (result[key] || 0) + valueFunction(row);
     });
-
     return result;
 }
 
@@ -442,19 +625,50 @@ let charts = {};
 const chartDefaults = {
     responsive: true,
     maintainAspectRatio: false,
+    animation: {
+        duration: 1100,
+        easing: "easeOutQuart"
+    },
     plugins: {
         legend: {
-            labels: { color: "#c3d1e0", boxWidth: 12 }
+            labels: {
+                color: "#b9c9de",
+                boxWidth: 10,
+                boxHeight: 10,
+                padding: 16,
+                usePointStyle: true,
+                pointStyle: "circle",
+                font: { size: 10 }
+            }
+        },
+        tooltip: {
+            backgroundColor: "#101c30",
+            titleColor: "#ffffff",
+            bodyColor: "#d5e3f5",
+            borderColor: "rgba(87,155,255,.45)",
+            borderWidth: 1,
+            padding: 12,
+            displayColors: true,
+            titleFont: { size: 12, weight: "bold" },
+            bodyFont: { size: 11 },
+            callbacks: {
+                label: context => {
+                    const value = context.parsed.y ?? context.parsed.x ?? context.parsed;
+                    return " " + context.dataset.label + ": " + money(value);
+                }
+            }
         }
     },
     scales: {
         x: {
-            ticks: { color: "#94a7bd" },
-            grid: { color: "rgba(255,255,255,.05)" }
+            ticks: { color: "#8da3bf", font: { size: 10 } },
+            grid: { color: "rgba(143,180,225,.07)" },
+            border: { display: false }
         },
         y: {
-            ticks: { color: "#94a7bd" },
-            grid: { color: "rgba(255,255,255,.05)" }
+            ticks: { color: "#8da3bf", font: { size: 10 } },
+            grid: { color: "rgba(143,180,225,.07)" },
+            border: { display: false }
         }
     }
 };
@@ -482,7 +696,7 @@ function updateDashboard() {
     const units = sum(sales, "quantity");
 
     const converted = enquiries.filter(row =>
-        row.converted.toLowerCase() === "yes"
+        String(row.converted).toLowerCase() === "yes"
     ).length;
 
     const conversion = enquiries.length
@@ -527,6 +741,17 @@ function renderRevenueChart(rows) {
         Object.prototype.hasOwnProperty.call(revenue, month)
     );
 
+    const canvas = document.getElementById("revenueChart");
+    const ctx = canvas.getContext("2d");
+
+    const revenueGradient = ctx.createLinearGradient(0, 0, 0, 280);
+    revenueGradient.addColorStop(0, "rgba(56,225,208,.35)");
+    revenueGradient.addColorStop(1, "rgba(56,225,208,0)");
+
+    const profitGradient = ctx.createLinearGradient(0, 0, 0, 280);
+    profitGradient.addColorStop(0, "rgba(87,155,255,.2)");
+    profitGradient.addColorStop(1, "rgba(87,155,255,0)");
+
     createChart("revenueChart", {
         type: "line",
         data: {
@@ -535,22 +760,37 @@ function renderRevenueChart(rows) {
                 {
                     label: "Revenue",
                     data: labels.map(m => revenue[m]),
-                    borderColor: "#36d6c3",
-                    backgroundColor: "rgba(54,214,195,.12)",
+                    borderColor: "#38e1d0",
+                    backgroundColor: revenueGradient,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: "#38e1d0",
+                    pointBorderColor: "#101a2c",
+                    pointBorderWidth: 2,
                     fill: true,
-                    tension: .35
+                    tension: .4
                 },
                 {
                     label: "Gross Profit",
                     data: labels.map(m => profit[m] || 0),
-                    borderColor: "#5b9cff",
-                    backgroundColor: "rgba(91,156,255,.1)",
-                    fill: false,
-                    tension: .35
+                    borderColor: "#579bff",
+                    backgroundColor: profitGradient,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: "#579bff",
+                    pointBorderColor: "#101a2c",
+                    pointBorderWidth: 2,
+                    fill: true,
+                    tension: .4
                 }
             ]
         },
-        options: chartDefaults
+        options: {
+            ...chartDefaults,
+            interaction: { intersect: false, mode: "index" }
+        }
     });
 }
 
@@ -565,6 +805,10 @@ function renderProductChart(rows) {
         groups[b] - groups[a]
     );
 
+    const colors = labels.map(label =>
+        PRODUCT_COLORS[label] || "#8da3bf"
+    );
+
     createChart("productChart", {
         type: "bar",
         data: {
@@ -572,13 +816,48 @@ function renderProductChart(rows) {
             datasets: [{
                 label: "Revenue",
                 data: labels.map(label => groups[label]),
-                backgroundColor: ["#36d6c3","#5b9cff","#ffb45e","#9b8cff","#ff7185"],
-                borderRadius: 6
+                backgroundColor: colors.map(color => color + "dd"),
+                hoverBackgroundColor: colors,
+                borderColor: colors,
+                borderWidth: 1,
+                borderRadius: 8,
+                borderSkipped: false,
+                barPercentage: .68,
+                categoryPercentage: .78
             }]
         },
         options: {
             ...chartDefaults,
-            indexAxis: "y"
+            indexAxis: "y",
+            plugins: {
+                ...chartDefaults.plugins,
+                legend: { display: false },
+                tooltip: {
+                    ...chartDefaults.plugins.tooltip,
+                    callbacks: {
+                        title: items => items[0].label,
+                        label: item => " Revenue: " + money(item.parsed.x)
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ...chartDefaults.scales.x,
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#8da3bf",
+                        callback: value => "R" + number(value)
+                    }
+                },
+                y: {
+                    ...chartDefaults.scales.y,
+                    grid: { display: false },
+                    ticks: {
+                        color: "#d5e3f5",
+                        font: { size: 10, weight: "600" }
+                    }
+                }
+            }
         }
     });
 }
@@ -598,20 +877,35 @@ function renderEnquiryChart(rows) {
             labels,
             datasets: [{
                 data: labels.map(label => groups[label]),
-                backgroundColor: [
-                    "#36d6c3","#5b9cff","#ffb45e",
-                    "#9b8cff","#ff7185","#6e829c"
-                ],
-                borderWidth: 0
+                backgroundColor: labels.map((_, i) => PALETTE[i % PALETTE.length]),
+                borderColor: "#101a2c",
+                borderWidth: 4,
+                hoverOffset: 9,
+                spacing: 3
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: "67%",
+            animation: { animateRotate: true, duration: 1200 },
             plugins: {
                 legend: {
                     position: "bottom",
-                    labels: { color: "#c3d1e0", boxWidth: 11 }
+                    labels: {
+                        color: "#b9c9de",
+                        padding: 13,
+                        boxWidth: 9,
+                        usePointStyle: true,
+                        pointStyle: "circle",
+                        font: { size: 9 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: "#101c30",
+                    borderColor: "rgba(87,155,255,.45)",
+                    borderWidth: 1,
+                    padding: 12
                 }
             }
         }
@@ -627,23 +921,54 @@ function renderInvoiceChart(rows) {
 
     const labels = Object.keys(groups);
 
+    const statusColors = {
+        "paid": "#54e6a5",
+        "partially paid": "#579bff",
+        "partial": "#579bff",
+        "overdue": "#ff6f9f",
+        "unpaid": "#ffb65c"
+    };
+
     createChart("invoiceChart", {
         type: "doughnut",
         data: {
             labels,
             datasets: [{
                 data: labels.map(label => groups[label]),
-                backgroundColor: ["#36d6c3","#ffb45e","#ff7185","#5b9cff"],
-                borderWidth: 0
+                backgroundColor: labels.map((label, i) =>
+                    statusColors[label.toLowerCase()] || PALETTE[i % PALETTE.length]
+                ),
+                borderColor: "#101a2c",
+                borderWidth: 4,
+                hoverOffset: 9,
+                spacing: 3
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: "67%",
+            animation: { animateRotate: true, duration: 1200 },
             plugins: {
                 legend: {
                     position: "bottom",
-                    labels: { color: "#c3d1e0", boxWidth: 11 }
+                    labels: {
+                        color: "#b9c9de",
+                        padding: 13,
+                        boxWidth: 9,
+                        usePointStyle: true,
+                        pointStyle: "circle",
+                        font: { size: 9 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: "#101c30",
+                    borderColor: "rgba(87,155,255,.45)",
+                    borderWidth: 1,
+                    padding: 12,
+                    callbacks: {
+                        label: item => " " + item.label + ": " + money(item.parsed)
+                    }
                 }
             }
         }
@@ -655,11 +980,7 @@ function renderProductTable(rows) {
 
     rows.forEach(row => {
         const name = row.product_name || "Unknown product";
-
-        if (!groups[name]) {
-            groups[name] = { revenue: 0, profit: 0 };
-        }
-
+        if (!groups[name]) groups[name] = { revenue: 0, profit: 0 };
         groups[name].revenue += numeric(row, "revenue");
         groups[name].profit += numeric(row, "gross_profit");
     });
@@ -697,11 +1018,10 @@ function renderInsights(sales, enquiries, invoices, revenue, profit, costs, conv
     )[0];
 
     const overdue = invoices.filter(row =>
-        row.payment_status.toLowerCase() === "overdue"
+        String(row.payment_status).toLowerCase() === "overdue"
     );
 
     const overdueBalance = sum(overdue, "balance_due");
-
     const averageSale = sales.length ? revenue / sales.length : 0;
 
     const insights = [
@@ -714,7 +1034,9 @@ function renderInsights(sales, enquiries, invoices, revenue, profit, costs, conv
     ];
 
     document.getElementById("insights").innerHTML =
-        insights.map(item => `<div class="insight">${item}</div>`).join("");
+        insights.map(item =>
+            `<div class="insight"><span class="insight-dot"></span><span>${item}</span></div>`
+        ).join("");
 }
 
 function escapeHTML(value) {
@@ -729,13 +1051,6 @@ function escapeHTML(value) {
 
 async function loadData() {
     try {
-        const files = await Promise.all([
-            fetch("sales_transactions.csv"),
-            fetch("customer_enquiries.csv"),
-            fetch("invoices.csv"),
-            fetch("products.csv")
-        ]);
-
         const names = [
             "sales_transactions.csv",
             "customer_enquiries.csv",
@@ -743,13 +1058,17 @@ async function loadData() {
             "products.csv"
         ];
 
-        for (let i = 0; i < files.length; i++) {
-            if (!files[i].ok) {
+        const responses = await Promise.all(names.map(name => fetch(name)));
+
+        for (let i = 0; i < responses.length; i++) {
+            if (!responses[i].ok) {
                 throw new Error("Could not load " + names[i]);
             }
         }
 
-        const contents = await Promise.all(files.map(response => response.text()));
+        const contents = await Promise.all(
+            responses.map(response => response.text())
+        );
 
         salesData = parseCSV(contents[0]);
         enquiryData = parseCSV(contents[1]);
@@ -777,7 +1096,6 @@ async function loadData() {
         });
 
         filter.addEventListener("change", updateDashboard);
-
         updateDashboard();
 
         document.getElementById("status").textContent =
@@ -785,15 +1103,15 @@ async function loadData() {
 
     } catch (error) {
         console.error(error);
-
-        document.getElementById("status").textContent =
+        const status = document.getElementById("status");
+        status.textContent =
             "Unable to load dashboard data: " + error.message +
-            " Check that the four CSV files and index.html are in the repository root, and open the dashboard through GitHub Pages.";
+            " Check that all four CSV files and index.html are in the repository root, and open the dashboard through GitHub Pages.";
+        status.style.color = "#ff8aa8";
     }
 }
 
 loadData();
 </script>
-
 </body>
 </html>
