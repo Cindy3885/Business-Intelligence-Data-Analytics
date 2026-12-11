@@ -342,6 +342,120 @@ footer {
     letter-spacing: .3px;
 }
 
+/* AI BUSINESS ANALYST */
+
+.ai-card {
+    border: 1px solid rgba(56,225,208,.3);
+    background: linear-gradient(145deg, #14263c, #101a2c);
+    padding: 25px;
+}
+
+.ai-intro {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.ai-label {
+    color: var(--cyan);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ai-intro h3 {
+    margin: 10px 0;
+    font-size: 19px;
+}
+
+.ai-intro p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.ai-icon {
+    font-size: 38px;
+    color: var(--cyan);
+}
+
+.ai-questions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.ai-questions button {
+    background: rgba(56,225,208,.08);
+    border: 1px solid rgba(56,225,208,.25);
+    color: #bdece8;
+    border-radius: 20px;
+    padding: 9px 13px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.ai-questions button:hover {
+    background: rgba(56,225,208,.18);
+}
+
+.ai-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.ai-input-row input {
+    flex: 1;
+    min-width: 0;
+    background: #080f1c;
+    border: 1px solid rgba(87,155,255,.35);
+    border-radius: 9px;
+    padding: 13px;
+    color: white;
+    outline: none;
+}
+
+.ai-input-row input:focus {
+    border-color: var(--cyan);
+}
+
+.ai-input-row button {
+    background: linear-gradient(135deg, #38cfc0, #4389ed);
+    color: #071321;
+    font-weight: 800;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    cursor: pointer;
+}
+
+.ai-input-row button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.ai-status {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.ai-result {
+    margin-top: 15px;
+    padding: 18px;
+    min-height: 85px;
+    border-radius: 10px;
+    background: rgba(5,12,23,.65);
+    border: 1px solid var(--border);
+    color: #dce9f8;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 @media(max-width: 950px) {
     .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     .chart-grid, .bottom-grid { grid-template-columns: 1fr; }
@@ -358,6 +472,9 @@ footer {
     .chart-wrap { height: 265px; }
     table { font-size: 10px; }
     td { padding: 11px 5px; }
+    .ai-input-row { flex-direction: column; }
+    .ai-input-row button { min-height: 44px; }
+    .ai-card { padding: 16px; }
 }
 </style>
 </head>
@@ -518,6 +635,42 @@ footer {
         <div id="insights">
             <div class="insight">Analysing business performance...</div>
         </div>
+    </div>
+</div>
+
+<!-- AI BUSINESS ANALYST -->
+<h2 class="section-heading">AI Business Analyst</h2>
+
+<div class="card ai-card">
+    <div class="ai-intro">
+        <div>
+            <div class="ai-label">GROQ-POWERED BUSINESS INTELLIGENCE</div>
+            <h3>Ask your business data a question</h3>
+            <p>Get AI-generated analysis based on the actual figures in this dashboard and the selected reporting period.</p>
+        </div>
+        <div class="ai-icon">✦</div>
+    </div>
+
+    <div class="ai-questions">
+        <button type="button" onclick="askAI('Which area of the business requires the most attention?')">Where is attention needed?</button>
+        <button type="button" onclick="askAI('Explain the sales and revenue trends in this reporting period.')">Explain sales trends</button>
+        <button type="button" onclick="askAI('Which products perform best and which products may need attention?')">Analyse product performance</button>
+        <button type="button" onclick="askAI('Identify potential financial and receivables risks.')">Identify financial risks</button>
+    </div>
+
+    <div class="ai-input-row">
+        <input id="aiQuestion" type="text"
+            placeholder="Ask a question about your business..."
+            maxlength="1000">
+        <button id="aiButton" type="button" onclick="submitAIQuestion()">Analyse data ↗</button>
+    </div>
+
+    <div id="aiStatus" class="ai-status">
+        AI analyst ready. Select a suggested question or enter your own.
+    </div>
+
+    <div id="aiResult" class="ai-result">
+        Your AI-generated business analysis will appear here.
     </div>
 </div>
 
@@ -1042,6 +1195,190 @@ function renderInsights(sales, enquiries, invoices, revenue, profit, costs, conv
         ).join("");
 }
 
+/* GROQ AI BUSINESS ANALYST */
+
+const AI_WORKER_URL =
+    "https://business-intelligence-ai.cindy-swig26.workers.dev";
+
+function buildBusinessData() {
+    const month = document.getElementById("monthFilter").value;
+
+    const sales = filteredRows(salesData, "transaction_date", month);
+    const enquiries = filteredRows(enquiryData, "enquiry_date", month);
+    const invoices = filteredRows(invoiceData, "invoice_date", month);
+
+    const revenue = sum(sales, "revenue");
+    const profit = sum(sales, "gross_profit");
+    const costs = sum(sales, "total_cost");
+    const units = sum(sales, "quantity");
+
+    const converted = enquiries.filter(row =>
+        String(row.converted).toLowerCase() === "yes"
+    ).length;
+
+    const productPerformance = {};
+
+    sales.forEach(row => {
+        const name = row.product_name || "Unknown";
+
+        if (!productPerformance[name]) {
+            productPerformance[name] = {
+                revenue: 0,
+                grossProfit: 0,
+                unitsSold: 0,
+                transactions: 0
+            };
+        }
+
+        productPerformance[name].revenue += numeric(row, "revenue");
+        productPerformance[name].grossProfit += numeric(row, "gross_profit");
+        productPerformance[name].unitsSold += numeric(row, "quantity");
+        productPerformance[name].transactions++;
+    });
+
+    const monthlyPerformance = {};
+
+    sales.forEach(row => {
+        const name = getMonth(row, "transaction_date");
+        if (!name) return;
+
+        if (!monthlyPerformance[name]) {
+            monthlyPerformance[name] = {
+                revenue: 0,
+                grossProfit: 0
+            };
+        }
+
+        monthlyPerformance[name].revenue += numeric(row, "revenue");
+        monthlyPerformance[name].grossProfit += numeric(row, "gross_profit");
+    });
+
+    const enquiryOutcomes = {};
+
+    enquiries.forEach(row => {
+        const outcome = row.outcome || "Unspecified";
+        enquiryOutcomes[outcome] = (enquiryOutcomes[outcome] || 0) + 1;
+    });
+
+    const invoiceStatuses = {};
+
+    invoices.forEach(row => {
+        const status = row.payment_status || "Unspecified";
+
+        if (!invoiceStatuses[status]) {
+            invoiceStatuses[status] = {
+                count: 0,
+                invoiceValue: 0,
+                outstandingBalance: 0
+            };
+        }
+
+        invoiceStatuses[status].count++;
+        invoiceStatuses[status].invoiceValue += numeric(row, "invoice_amount");
+        invoiceStatuses[status].outstandingBalance += numeric(row, "balance_due");
+    });
+
+    return {
+        reportingPeriod: month === "all" ? "All months" : month + " 2025",
+        currency: "ZAR",
+
+        sales: {
+            transactionCount: sales.length,
+            revenue: revenue,
+            grossProfit: profit,
+            totalCost: costs,
+            grossMarginPercentage: revenue ? profit / revenue * 100 : 0,
+            unitsSold: units,
+            averageTransaction: sales.length ? revenue / sales.length : 0
+        },
+
+        products: productPerformance,
+        monthlyPerformance: monthlyPerformance,
+
+        customers: {
+            enquiryCount: enquiries.length,
+            convertedEnquiries: converted,
+            conversionPercentage: enquiries.length
+                ? converted / enquiries.length * 100
+                : 0,
+            outcomes: enquiryOutcomes
+        },
+
+        invoices: {
+            invoiceCount: invoices.length,
+            invoiceValue: sum(invoices, "invoice_amount"),
+            amountPaid: sum(invoices, "amount_paid"),
+            outstandingBalance: sum(invoices, "balance_due"),
+            statuses: invoiceStatuses
+        }
+    };
+}
+
+async function askAI(question) {
+    const cleanQuestion = String(question || "").trim();
+
+    if (!cleanQuestion) {
+        document.getElementById("aiStatus").textContent =
+            "Please enter a business question.";
+        return;
+    }
+
+    const button = document.getElementById("aiButton");
+    const status = document.getElementById("aiStatus");
+    const result = document.getElementById("aiResult");
+
+    button.disabled = true;
+    button.textContent = "Analysing...";
+    status.textContent =
+        "Preparing business figures and contacting the AI analyst...";
+    result.textContent =
+        "Please wait while your business data is analysed.";
+
+    try {
+        const response = await fetch(AI_WORKER_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: cleanQuestion,
+                businessData: buildBusinessData()
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "The AI analysis request failed.");
+        }
+
+        if (!data.answer) {
+            throw new Error("The AI returned an empty response.");
+        }
+
+        result.textContent = data.answer;
+
+        status.textContent =
+            "Analysis complete · Reporting period: " +
+            document.getElementById("monthFilter").selectedOptions[0].text;
+
+    } catch (error) {
+        result.textContent =
+            "The AI analyst could not complete the request.\n\n" +
+            error.message;
+
+        status.textContent = "Connection or analysis error.";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Analyse data ↗";
+    }
+}
+
+function submitAIQuestion() {
+    askAI(document.getElementById("aiQuestion").value);
+}
+
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;",
@@ -1099,6 +1436,7 @@ async function loadData() {
         });
 
         filter.addEventListener("change", updateDashboard);
+
         updateDashboard();
 
         document.getElementById("status").textContent =
@@ -1106,10 +1444,13 @@ async function loadData() {
 
     } catch (error) {
         console.error(error);
+
         const status = document.getElementById("status");
+
         status.textContent =
             "Unable to load dashboard data: " + error.message +
             " Check that all four CSV files and index.html are in the repository root, and open the dashboard through GitHub Pages.";
+
         status.style.color = "#ff8aa8";
     }
 }
