@@ -1,1 +1,61 @@
-
+enquiry_id,enquiry_date,month,customer_id,lead_source,product_interest,estimated_value,outcome,converted
+ENQ-001,2025-01-05,January,CUST-001,Website,Workshop Consumables Pack,2550,Sale completed,Yes
+ENQ-002,2025-01-09,January,CUST-002,WhatsApp,Safety Equipment Kit,4350,Quotation accepted,Yes
+ENQ-003,2025-01-14,January,CUST-003,Facebook,Maintenance Tool Set,6400,No response,No
+ENQ-004,2025-01-20,January,CUST-004,Email,Replacement Parts Bundle,4300,Sale completed,Yes
+ENQ-005,2025-01-25,January,CUST-005,Referral,Cleaning Supplies Case,2480,Not interested,No
+ENQ-006,2025-02-03,February,CUST-006,Website,Workshop Consumables Pack,4250,Sale completed,Yes
+ENQ-007,2025-02-08,February,CUST-007,WhatsApp,Safety Equipment Kit,4350,Quotation accepted,Yes
+ENQ-008,2025-02-13,February,CUST-008,Facebook,Replacement Parts Bundle,2150,Still in progress,No
+ENQ-009,2025-02-18,February,CUST-009,Email,Cleaning Supplies Case,3100,Sale completed,Yes
+ENQ-010,2025-02-24,February,CUST-010,Advertisement,Safety Equipment Kit,2900,No response,No
+ENQ-011,2025-03-04,March,CUST-011,Website,Maintenance Tool Set,6400,Sale completed,Yes
+ENQ-012,2025-03-09,March,CUST-012,WhatsApp,Cleaning Supplies Case,1860,Quotation accepted,Yes
+ENQ-013,2025-03-14,March,CUST-013,Facebook,Maintenance Tool Set,3200,Not interested,No
+ENQ-014,2025-03-20,March,CUST-014,Email,Workshop Consumables Pack,4250,Sale completed,Yes
+ENQ-015,2025-03-25,March,CUST-015,Referral,Replacement Parts Bundle,6450,Still in progress,No
+ENQ-016,2025-04-02,April,CUST-001,Website,Workshop Consumables Pack,5100,Sale completed,Yes
+ENQ-017,2025-04-07,April,CUST-002,WhatsApp,Safety Equipment Kit,5800,Quotation accepted,Yes
+ENQ-018,2025-04-13,April,CUST-003,Facebook,Maintenance Tool Set,3200,No response,No
+ENQ-019,2025-04-19,April,CUST-004,Email,Replacement Parts Bundle,4300,Sale completed,Yes
+ENQ-020,2025-04-25,April,CUST-005,Referral,Cleaning Supplies Case,3720,Sale completed,Yes
+ENQ-021,2025-05-03,May,CUST-006,Website,Workshop Consumables Pack,4250,Sale completed,Yes
+ENQ-022,2025-05-08,May,CUST-007,WhatsApp,Safety Equipment Kit,4350,Quotation accepted,Yes
+ENQ-023,2025-05-14,May,CUST-008,Facebook,Replacement Parts Bundle,4300,Still in progress,No
+ENQ-024,2025-05-20,May,CUST-009,Email,Cleaning Supplies Case,3100,Sale completed,Yes
+ENQ-025,2025-05-26,May,CUST-010,Advertisement,Safety Equipment Kit,2900,Cancelled,No
+ENQ-026,2025-06-02,June,CUST-011,Website,Maintenance Tool Set,6400,Sale completed,Yes
+ENQ-027,2025-06-07,June,CUST-012,WhatsApp,Cleaning Supplies Case,3720,Quotation accepted,Yes
+ENQ-028,2025-06-13,June,CUST-013,Facebook,Maintenance Tool Set,3200,No response,No
+ENQ-029,2025-06-19,June,CUST-014,Email,Workshop Consumables Pack,5100,Sale completed,Yes
+ENQ-030,2025-06-25,June,CUST-015,Referral,Replacement Parts Bundle,8600,Sale completed,Yes
+ENQ-031,2025-07-03,July,CUST-001,Website,Workshop Consumables Pack,6800,Sale completed,Yes
+ENQ-032,2025-07-08,July,CUST-002,WhatsApp,Safety Equipment Kit,7250,Quotation accepted,Yes
+ENQ-033,2025-07-14,July,CUST-003,Facebook,Maintenance Tool Set,9600,Still in progress,No
+ENQ-034,2025-07-20,July,CUST-004,Email,Replacement Parts Bundle,6450,Sale completed,Yes
+ENQ-035,2025-07-26,July,CUST-005,Referral,Cleaning Supplies Case,4340,Sale completed,Yes
+ENQ-036,2025-08-03,August,CUST-006,Website,Workshop Consumables Pack,7650,Sale completed,Yes
+ENQ-037,2025-08-09,August,CUST-007,WhatsApp,Safety Equipment Kit,7250,Quotation accepted,Yes
+ENQ-038,2025-08-14,August,CUST-008,Facebook,Replacement Parts Bundle,8600,No response,No
+ENQ-039,2025-08-20,August,CUST-009,Email,Cleaning Supplies Case,4960,Sale completed,Yes
+ENQ-040,2025-08-26,August,CUST-010,Advertisement,Safety Equipment Kit,4350,Still in progress,No
+ENQ-041,2025-09-02,September,CUST-011,Website,Maintenance Tool Set,12800,Sale completed,Yes
+ENQ-042,2025-09-08,September,CUST-012,WhatsApp,Cleaning Supplies Case,5580,Quotation accepted,Yes
+ENQ-043,2025-09-14,September,CUST-013,Facebook,Maintenance Tool Set,6400,Not interested,No
+ENQ-044,2025-09-20,September,CUST-014,Email,Workshop Consumables Pack,8500,Sale completed,Yes
+ENQ-045,2025-09-26,September,CUST-015,Referral,Replacement Parts Bundle,10750,Sale completed,Yes
+ENQ-046,2025-10-03,October,CUST-001,Website,Workshop Consumables Pack,9350,Sale completed,Yes
+ENQ-047,2025-10-09,October,CUST-002,WhatsApp,Safety Equipment Kit,10150,Quotation accepted,Yes
+ENQ-048,2025-10-15,October,CUST-003,Facebook,Maintenance Tool Set,16000,Still in progress,No
+ENQ-049,2025-10-21,October,CUST-004,Email,Replacement Parts Bundle,10750,Sale completed,Yes
+ENQ-050,2025-10-27,October,CUST-005,Referral,Cleaning Supplies Case,6200,Sale completed,Yes
+ENQ-051,2025-11-03,November,CUST-006,Website,Workshop Consumables Pack,10200,Sale completed,Yes
+ENQ-052,2025-11-09,November,CUST-007,WhatsApp,Safety Equipment Kit,11600,Quotation accepted,Yes
+ENQ-053,2025-11-15,November,CUST-008,Facebook,Replacement Parts Bundle,12900,No response,No
+ENQ-054,2025-11-21,November,CUST-009,Email,Cleaning Supplies Case,6820,Sale completed,Yes
+ENQ-055,2025-11-27,November,CUST-010,Advertisement,Safety Equipment Kit,5800,Cancelled,No
+ENQ-056,2025-12-03,December,CUST-011,Website,Maintenance Tool Set,22400,Sale completed,Yes
+ENQ-057,2025-12-09,December,CUST-012,WhatsApp,Cleaning Supplies Case,7440,Quotation accepted,Yes
+ENQ-058,2025-12-15,December,CUST-013,Facebook,Maintenance Tool Set,12800,Still in progress,No
+ENQ-059,2025-12-21,December,CUST-014,Email,Workshop Consumables Pack,11900,Sale completed,Yes
+ENQ-060,2025-12-27,December,CUST-015,Referral,Replacement Parts Bundle,15050,Sale completed,Yes
