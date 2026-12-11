@@ -1,1 +1,8 @@
 
+product_id,product_name,category,unit_selling_price,unit_cost
+PRD-001,Workshop Consumables Pack,Consumables,850,510
+PRD-002,Safety Equipment Kit,Safety,1450,870
+PRD-003,Maintenance Tool Set,Tools,3200,2080
+PRD-004,Replacement Parts Bundle,Parts,2150,1397.50
+PRD-005,Cleaning Supplies Case,Consumables,620,372
+
