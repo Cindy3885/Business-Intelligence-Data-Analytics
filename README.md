@@ -1,82 +1,109 @@
 
 # Business Intelligence & Data Analytics
 
-A practical business intelligence demonstration showing how small-business data can be prepared, analysed, visualised and translated into management insights.
+An interactive business intelligence project demonstrating how small-business data can be transformed into meaningful performance insights to support operational and management decisions.
 
-## Project Objective
+## Live Dashboard
 
-This project demonstrates how a small business can turn everyday operational and financial data into useful management information.
+**[Open the Interactive Business Intelligence Dashboard](https://cindy3885.github.io/Business-Intelligence-Data-Analytics/)**
 
-Using fictional business records, the project explores sales performance, customer enquiries, conversion rates, product profitability and outstanding invoices.
+The dashboard provides an interactive overview of sales performance, product profitability, customer enquiries and invoice payment activity.
 
-## Tools & Technologies
+Hosted using GitHub Pages.
 
-| Tool | Purpose |
-|---|---|
-| Google Sheets | Data storage, preparation, calculations and analysis |
-| Looker Studio | Interactive dashboards and KPI visualisation |
-| GroqCloud | AI-assisted performance analysis and management insights |
-| GitHub | Dataset management and project documentation |
+## Project Overview
+
+This project uses a fictional wholesale and supplies business dataset to demonstrate practical business intelligence and data analytics skills.
+
+It brings together four business datasets to provide a consolidated view of business performance.
+
+The project demonstrates how raw business records can be structured, analysed, visualised and translated into useful management information.
+
+## Dashboard Features
+
+The interactive dashboard includes:
+
+- Executive KPI overview
+- Total sales revenue
+- Gross profit and profit margin
+- Units sold
+- Customer enquiry volume
+- Enquiry conversion rate
+- Total invoice value
+- Outstanding invoice balances
+- Monthly revenue and gross profit trends
+- Revenue comparisons by product
+- Customer enquiry outcome analysis
+- Invoice payment status analysis
+- Product profitability table
+- Automatically calculated management insights
+- Interactive monthly reporting filter
+- Responsive layout for desktop and mobile screens
 
 ## Dataset
 
-The project uses fictional data for a small wholesale and supplies business.
+The project uses four CSV datasets containing fictional business records.
 
-- **Reporting period:** January–December 2025
-- **Currency:** South African rand (ZAR)
-- **Records:** 60 sales transactions, 60 customer enquiries and 60 invoices
-- **Products:** Five products across multiple categories
-
-### Repository Files
-
-| File | Description |
+| Dataset | Description |
 |---|---|
-| `products.csv` | Product names, categories, selling prices and unit costs |
 | `sales_transactions.csv` | Sales transactions, quantities, revenue, costs and gross profit |
 | `customer_enquiries.csv` | Customer enquiries, lead sources, estimated values and conversion outcomes |
-| `invoices.csv` | Invoice amounts, payments, outstanding balances and payment statuses |
+| `invoices.csv` | Invoice values, payments, outstanding balances and payment statuses |
+| `products.csv` | Product names, categories, selling prices and unit costs |
 
-## Planned Analysis
+**Reporting period:** January–December 2025  
+**Currency:** South African rand (ZAR)
 
-### Sales Performance
-- Total revenue
-- Monthly revenue trends
-- Sales volume
-- Gross profit
-- Product and category performance
+## Technology Stack
 
-### Customer Enquiries
+| Technology | Purpose |
+|---|---|
+| HTML5 | Dashboard structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Data processing, calculations and interactivity |
+| Chart.js | Interactive data visualisations |
+| CSV | Structured business datasets |
+| Google Sheets | Data preparation and validation |
+| GitHub | Version control and project documentation |
+| GitHub Pages | Dashboard hosting |
+
+## Business Intelligence & Analysis
+
+### 1. Sales Performance
+
+- Total revenue analysis
+- Monthly sales trends
+- Sales volume analysis
+- Gross profit calculations
+- Product revenue comparisons
+
+### 2. Customer Enquiry Analysis
+
 - Enquiry volumes
-- Lead source performance
+- Lead outcomes
 - Conversion rates
-- Enquiry outcomes
+- Customer acquisition insights
 - Potential sales opportunities
 
-### Financial Monitoring
-- Invoice totals
+### 3. Financial Performance
+
+- Invoice values
 - Payments received
 - Outstanding balances
-- Overdue invoices
-- Partially paid invoices
+- Overdue invoice exposure
+- Gross profit margins
 
-## Dashboard Development
+### 4. Management Reporting
 
-Google Sheets will be used to prepare and analyse the datasets before connecting them to Looker Studio.
+The dashboard automatically calculates key performance indicators and generates observations from the available business data.
 
-The planned dashboard will include:
+These insights help highlight revenue performance, profitability, product performance, customer conversion and outstanding payment concerns.
 
-- Revenue and gross profit KPIs
-- Monthly sales trend charts
-- Product performance comparisons
-- Customer enquiry and conversion reporting
-- Outstanding invoice monitoring
-- Interactive filters
+## AI-Assisted Business Analysis
 
-## AI-Assisted Business Insights
+GroqCloud is planned as a separate AI-assisted analysis component.
 
-GroqCloud will be used to interpret actual figures from the prepared datasets.
-
-The AI analysis will focus on:
+The intended analysis will focus on:
 
 - Identifying important performance trends
 - Explaining changes in sales and profitability
@@ -85,28 +112,71 @@ The AI analysis will focus on:
 - Flagging outstanding payment concerns
 - Producing concise management summaries
 
-AI-generated observations will be checked against the underlying data. The model will not be instructed to invent missing figures or treat assumptions as facts.
+The current dashboard calculates its management insights directly from the CSV datasets using JavaScript. These observations are not presented as AI-generated results.
 
 ## Skills Demonstrated
 
 - Business intelligence and reporting
-- Data preparation and data quality checks
-- Spreadsheet-based analysis
+- Data preparation and validation
+- CSV data handling
+- Business performance analysis
+- Revenue and profitability calculations
+- Customer enquiry and conversion analysis
+- Financial reporting
 - KPI development
-- Dashboard planning and visualisation
-- Sales and profitability analysis
-- Customer conversion analysis
-- Financial performance monitoring
-- Trend interpretation
-- AI-assisted decision support
+- Data visualisation
+- Interactive dashboard development
+- JavaScript data processing
+- Responsive web design
+- AI-assisted development
+- GitHub version control
+- Digital reporting solutions
+
+## Project Structure
+
+```text
+Business-Intelligence-Data-Analytics/
+│
+├── index.html
+├── README.md
+├── customer_enquiries.csv
+├── invoices.csv
+├── products.csv
+└── sales_transactions.csv
+```
+
+## Deployment
+
+The dashboard is hosted using GitHub Pages.
+
+**Repository:**  
+https://github.com/Cindy3885/Business-Intelligence-Data-Analytics
+
+**Live Dashboard:**  
+https://cindy3885.github.io/Business-Intelligence-Data-Analytics/
+
+The dashboard loads the CSV datasets directly from the repository and processes the records in the browser.
 
 ## Project Status
 
-**In progress.**
-
-The repository and starter datasets have been created. Data preparation, dashboard development, AI-assisted analysis and supporting screenshots will be added as the project progresses.
+| Component | Status |
+|---|---|
+| Fictional business datasets | Complete |
+| Data preparation | Complete |
+| Interactive HTML dashboard | Implemented |
+| KPI calculations | Implemented |
+| Chart visualisations | Implemented |
+| Monthly reporting filter | Implemented |
+| Automatic management insights | Implemented |
+| GitHub Pages deployment | Configured; live operation to be verified |
+| GroqCloud AI analysis | Planned |
 
 ## Data Disclaimer
 
 All business names, customers, transactions and financial figures are fictional and are used solely for portfolio demonstration purposes.
 
+---
+
+**Created by Cindy Swigelaar**
+
+Independent Business Operations & Digital Solutions Portfolio
