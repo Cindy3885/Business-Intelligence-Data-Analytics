@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Intelligence Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --bg: #0b1220;
+    --panel: #131f32;
+    --panel2: #18273c;
+    --text: #edf3fb;
+    --muted: #94a7bd;
+    --teal: #36d6c3;
+    --blue: #5b9cff;
+    --orange: #ffb45e;
+    --red: #ff7185;
+    --border: rgba(255,255,255,.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--teal);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.header-right {
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+select {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 11px 15px;
+    border-radius: 8px;
+    margin-top: 8px;
+    min-width: 150px;
+}
+
+.section-heading {
+    margin: 28px 0 14px;
+    font-size: 16px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.kpi-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.kpi-value {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: -.5px;
+}
+
+.kpi-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+}
+
+.chart-card {
+    height: 340px;
+}
+
+.chart-card h3, .table-card h3 {
+    font-size: 14px;
+    margin: 0 0 18px;
+}
+
+.chart-wrap {
+    height: 265px;
+    position: relative;
+}
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+th {
+    color: var(--muted);
+    text-align: left;
+    font-weight: normal;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 13px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:last-child td { border-bottom: none; }
+
+.positive { color: var(--teal); }
+.warning { color: var(--orange); }
+.negative { color: var(--red); }
+
+.insight {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.insight:last-child { border-bottom: none; }
+
+.insight strong {
+    color: var(--teal);
+}
+
+.status {
+    margin-top: 20px;
+    padding: 12px 15px;
+    background: var(--panel);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 30px 0 10px;
+}
+
+@media(max-width: 950px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-grid, .bottom-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 550px) {
+    .container { padding: 17px; }
+    h1 { font-size: 23px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+    .card { padding: 14px; }
+    .kpi-value { font-size: 20px; }
+    .chart-card { height: 320px; }
+    .header-right { text-align: left; }
+    table { font-size: 10px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div>
+        <div class="eyebrow">Business Intelligence & Analytics</div>
+        <h1>Executive Performance Dashboard</h1>
+        <div class="subtitle">Sales, profitability, customer enquiries and invoice performance</div>
+    </div>
+
+    <div class="header-right">
+        <div>REPORTING PERIOD</div>
+        <select id="monthFilter">
+            <option value="all">All months</option>
+        </select>
+    </div>
+</header>
+
+<h2 class="section-heading">Business performance overview</h2>
+
+<div class="kpi-grid">
+    <div class="card">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" id="revenue">Loading...</div>
+        <div class="kpi-note">Sales transaction revenue</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Gross Profit</div>
+        <div class="kpi-value positive" id="profit">Loading...</div>
+        <div class="kpi-note">Revenue less product costs</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Profit Margin</div>
+        <div class="kpi-value" id="margin">Loading...</div>
+        <div class="kpi-note">Gross profit as a percentage of revenue</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Units Sold</div>
+        <div class="kpi-value" id="units">Loading...</div>
+        <div class="kpi-note">Total quantity sold</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Customer Enquiries</div>
+        <div class="kpi-value" id="enquiries">Loading...</div>
+        <div class="kpi-note">Recorded customer enquiries</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Enquiry Conversion</div>
+        <div class="kpi-value" id="conversion">Loading...</div>
+        <div class="kpi-note">Enquiries converted into sales</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Invoice Value</div>
+        <div class="kpi-value" id="invoiceValue">Loading...</div>
+        <div class="kpi-note">Total recorded invoice amount</div>
+    </div>
+
+    <div class="card">
+        <div class="kpi-label">Outstanding Balance</div>
+        <div class="kpi-value warning" id="outstanding">Loading...</div>
+        <div class="kpi-note">Unpaid invoice balances</div>
+    </div>
+</div>
+
+<h2 class="section-heading">Sales and revenue analysis</h2>
+
+<div class="chart-grid">
+    <div class="card chart-card">
+        <h3>Monthly Revenue & Gross Profit</h3>
+        <div class="chart-wrap">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Revenue by Product</h3>
+        <div class="chart-wrap">
+            <canvas id="productChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-heading">Customer and financial analysis</h2>
+
+<div class="chart-grid">
+    <div class="card chart-card">
+        <h3>Customer Enquiry Outcomes</h3>
+        <div class="chart-wrap">
+            <canvas id="enquiryChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card chart-card">
+        <h3>Invoice Payment Status</h3>
+        <div class="chart-wrap">
+            <canvas id="invoiceChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-grid">
+    <div class="card table-card">
+        <h3>Product Profitability</h3>
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Revenue</th>
+                        <th>Gross Profit</th>
+                        <th>Margin</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card table-card">
+        <h3>Management Insights</h3>
+        <div id="insights">
+            <div class="insight">Analysing business performance...</div>
+        </div>
+    </div>
+</div>
+
+<div class="status" id="status">
+    Loading business data...
+</div>
+
+<footer>
+    Business Intelligence & Analytics Demonstration · Fictional business dataset
+    <br><br>
+    © Cindy Swigelaar
+</footer>
+
+</div>
+
+<script>
+const MONTHS = [
+    "Jan","Feb","Mar","Apr","May","Jun",
+    "Jul","Aug","Sep","Oct","Nov","Dec"
+];
+
+const money = value =>
+    new Intl.NumberFormat("en-ZA", {
+        style: "currency",
+        currency: "ZAR",
+        maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+
+const number = value =>
+    new Intl.NumberFormat("en-ZA").format(Number(value) || 0);
+
+function parseCSV(text) {
+    const lines = text.trim().split(/\r?\n/);
+    if (lines.length < 2) return [];
+
+    const headers = lines[0].split(",").map(x => x.trim());
+
+    return lines.slice(1).filter(line => line.trim()).map(line => {
+        const values = line.split(",");
+        const row = {};
+
+        headers.forEach((header, index) => {
+            row[header] = (values[index] || "").trim();
+        });
+
+        return row;
+    });
+}
+
+function numeric(row, field) {
+    return Number(row[field]) || 0;
+}
+
+function getMonth(row, dateField) {
+    if (row.month) {
+        const m = row.month.trim();
+        const index = MONTHS.findIndex(x =>
+            x.toLowerCase() === m.toLowerCase()
+        );
+        if (index !== -1) return MONTHS[index];
+    }
+
+    if (row[dateField]) {
+        const date = new Date(row[dateField]);
+        if (!Number.isNaN(date.getTime())) {
+            return MONTHS[date.getMonth()];
+        }
+    }
+
+    return "";
+}
+
+function sum(rows, field) {
+    return rows.reduce((total, row) => total + numeric(row, field), 0);
+}
+
+function groupBy(rows, keyFunction, valueFunction) {
+    const result = {};
+
+    rows.forEach(row => {
+        const key = keyFunction(row);
+        if (!key) return;
+        result[key] = (result[key] || 0) + valueFunction(row);
+    });
+
+    return result;
+}
+
+let salesData = [];
+let enquiryData = [];
+let invoiceData = [];
+let productData = [];
+let charts = {};
+
+const chartDefaults = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            labels: { color: "#c3d1e0", boxWidth: 12 }
+        }
+    },
+    scales: {
+        x: {
+            ticks: { color: "#94a7bd" },
+            grid: { color: "rgba(255,255,255,.05)" }
+        },
+        y: {
+            ticks: { color: "#94a7bd" },
+            grid: { color: "rgba(255,255,255,.05)" }
+        }
+    }
+};
+
+function createChart(id, config) {
+    if (charts[id]) charts[id].destroy();
+    charts[id] = new Chart(document.getElementById(id), config);
+}
+
+function filteredRows(rows, dateField, month) {
+    if (month === "all") return rows;
+    return rows.filter(row => getMonth(row, dateField) === month);
+}
+
+function updateDashboard() {
+    const selectedMonth = document.getElementById("monthFilter").value;
+
+    const sales = filteredRows(salesData, "transaction_date", selectedMonth);
+    const enquiries = filteredRows(enquiryData, "enquiry_date", selectedMonth);
+    const invoices = filteredRows(invoiceData, "invoice_date", selectedMonth);
+
+    const revenue = sum(sales, "revenue");
+    const profit = sum(sales, "gross_profit");
+    const costs = sum(sales, "total_cost");
+    const units = sum(sales, "quantity");
+
+    const converted = enquiries.filter(row =>
+        row.converted.toLowerCase() === "yes"
+    ).length;
+
+    const conversion = enquiries.length
+        ? converted / enquiries.length * 100
+        : 0;
+
+    const invoiceValue = sum(invoices, "invoice_amount");
+    const outstanding = sum(invoices, "balance_due");
+
+    document.getElementById("revenue").textContent = money(revenue);
+    document.getElementById("profit").textContent = money(profit);
+    document.getElementById("margin").textContent =
+        (revenue ? profit / revenue * 100 : 0).toFixed(1) + "%";
+    document.getElementById("units").textContent = number(units);
+    document.getElementById("enquiries").textContent = number(enquiries.length);
+    document.getElementById("conversion").textContent = conversion.toFixed(1) + "%";
+    document.getElementById("invoiceValue").textContent = money(invoiceValue);
+    document.getElementById("outstanding").textContent = money(outstanding);
+
+    renderRevenueChart(sales);
+    renderProductChart(sales);
+    renderEnquiryChart(enquiries);
+    renderInvoiceChart(invoices);
+    renderProductTable(sales);
+    renderInsights(sales, enquiries, invoices, revenue, profit, costs, conversion);
+}
+
+function renderRevenueChart(rows) {
+    const revenue = groupBy(
+        rows,
+        row => getMonth(row, "transaction_date"),
+        row => numeric(row, "revenue")
+    );
+
+    const profit = groupBy(
+        rows,
+        row => getMonth(row, "transaction_date"),
+        row => numeric(row, "gross_profit")
+    );
+
+    const labels = MONTHS.filter(month =>
+        Object.prototype.hasOwnProperty.call(revenue, month)
+    );
+
+    createChart("revenueChart", {
+        type: "line",
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: "Revenue",
+                    data: labels.map(m => revenue[m]),
+                    borderColor: "#36d6c3",
+                    backgroundColor: "rgba(54,214,195,.12)",
+                    fill: true,
+                    tension: .35
+                },
+                {
+                    label: "Gross Profit",
+                    data: labels.map(m => profit[m] || 0),
+                    borderColor: "#5b9cff",
+                    backgroundColor: "rgba(91,156,255,.1)",
+                    fill: false,
+                    tension: .35
+                }
+            ]
+        },
+        options: chartDefaults
+    });
+}
+
+function renderProductChart(rows) {
+    const groups = groupBy(
+        rows,
+        row => row.product_name,
+        row => numeric(row, "revenue")
+    );
+
+    const labels = Object.keys(groups).sort((a, b) =>
+        groups[b] - groups[a]
+    );
+
+    createChart("productChart", {
+        type: "bar",
+        data: {
+            labels,
+            datasets: [{
+                label: "Revenue",
+                data: labels.map(label => groups[label]),
+                backgroundColor: ["#36d6c3","#5b9cff","#ffb45e","#9b8cff","#ff7185"],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            ...chartDefaults,
+            indexAxis: "y"
+        }
+    });
+}
+
+function renderEnquiryChart(rows) {
+    const groups = groupBy(
+        rows,
+        row => row.outcome || "Unspecified",
+        () => 1
+    );
+
+    const labels = Object.keys(groups);
+
+    createChart("enquiryChart", {
+        type: "doughnut",
+        data: {
+            labels,
+            datasets: [{
+                data: labels.map(label => groups[label]),
+                backgroundColor: [
+                    "#36d6c3","#5b9cff","#ffb45e",
+                    "#9b8cff","#ff7185","#6e829c"
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: { color: "#c3d1e0", boxWidth: 11 }
+                }
+            }
+        }
+    });
+}
+
+function renderInvoiceChart(rows) {
+    const groups = groupBy(
+        rows,
+        row => row.payment_status || "Unspecified",
+        row => numeric(row, "invoice_amount")
+    );
+
+    const labels = Object.keys(groups);
+
+    createChart("invoiceChart", {
+        type: "doughnut",
+        data: {
+            labels,
+            datasets: [{
+                data: labels.map(label => groups[label]),
+                backgroundColor: ["#36d6c3","#ffb45e","#ff7185","#5b9cff"],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: { color: "#c3d1e0", boxWidth: 11 }
+                }
+            }
+        }
+    });
+}
+
+function renderProductTable(rows) {
+    const groups = {};
+
+    rows.forEach(row => {
+        const name = row.product_name || "Unknown product";
+
+        if (!groups[name]) {
+            groups[name] = { revenue: 0, profit: 0 };
+        }
+
+        groups[name].revenue += numeric(row, "revenue");
+        groups[name].profit += numeric(row, "gross_profit");
+    });
+
+    const sorted = Object.entries(groups).sort(
+        (a, b) => b[1].revenue - a[1].revenue
+    );
+
+    document.getElementById("productTable").innerHTML =
+        sorted.map(([name, values]) => {
+            const margin = values.revenue
+                ? values.profit / values.revenue * 100
+                : 0;
+
+            return `
+                <tr>
+                    <td>${escapeHTML(name)}</td>
+                    <td>${money(values.revenue)}</td>
+                    <td class="positive">${money(values.profit)}</td>
+                    <td>${margin.toFixed(1)}%</td>
+                </tr>
+            `;
+        }).join("") || `<tr><td colspan="4">No data available</td></tr>`;
+}
+
+function renderInsights(sales, enquiries, invoices, revenue, profit, costs, conversion) {
+    const productGroups = groupBy(
+        sales,
+        row => row.product_name,
+        row => numeric(row, "revenue")
+    );
+
+    const topProduct = Object.entries(productGroups).sort(
+        (a, b) => b[1] - a[1]
+    )[0];
+
+    const overdue = invoices.filter(row =>
+        row.payment_status.toLowerCase() === "overdue"
+    );
+
+    const overdueBalance = sum(overdue, "balance_due");
+
+    const averageSale = sales.length ? revenue / sales.length : 0;
+
+    const insights = [
+        `<strong>Revenue performance:</strong> The selected period generated ${money(revenue)} in sales revenue.`,
+        `<strong>Profitability:</strong> Gross profit was ${money(profit)}, representing a ${revenue ? (profit / revenue * 100).toFixed(1) : "0.0"}% gross margin.`,
+        `<strong>Top product:</strong> ${topProduct ? escapeHTML(topProduct[0]) + " generated " + money(topProduct[1]) + " in revenue." : "No product sales recorded."}`,
+        `<strong>Customer conversion:</strong> ${conversion.toFixed(1)}% of recorded enquiries converted.`,
+        `<strong>Receivables risk:</strong> ${money(overdueBalance)} is outstanding on invoices marked overdue.`,
+        `<strong>Average transaction:</strong> The average recorded sales transaction was ${money(averageSale)}.`
+    ];
+
+    document.getElementById("insights").innerHTML =
+        insights.map(item => `<div class="insight">${item}</div>`).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+async function loadData() {
+    try {
+        const files = await Promise.all([
+            fetch("sales_transactions.csv"),
+            fetch("customer_enquiries.csv"),
+            fetch("invoices.csv"),
+            fetch("products.csv")
+        ]);
+
+        const names = [
+            "sales_transactions.csv",
+            "customer_enquiries.csv",
+            "invoices.csv",
+            "products.csv"
+        ];
+
+        for (let i = 0; i < files.length; i++) {
+            if (!files[i].ok) {
+                throw new Error("Could not load " + names[i]);
+            }
+        }
+
+        const contents = await Promise.all(files.map(response => response.text()));
+
+        salesData = parseCSV(contents[0]);
+        enquiryData = parseCSV(contents[1]);
+        invoiceData = parseCSV(contents[2]);
+        productData = parseCSV(contents[3]);
+
+        if (!salesData.length || !enquiryData.length || !invoiceData.length) {
+            throw new Error("One or more CSV files contain no data.");
+        }
+
+        const availableMonths = new Set();
+
+        salesData.forEach(row => {
+            const month = getMonth(row, "transaction_date");
+            if (month) availableMonths.add(month);
+        });
+
+        const filter = document.getElementById("monthFilter");
+
+        MONTHS.filter(month => availableMonths.has(month)).forEach(month => {
+            const option = document.createElement("option");
+            option.value = month;
+            option.textContent = month;
+            filter.appendChild(option);
+        });
+
+        filter.addEventListener("change", updateDashboard);
+
+        updateDashboard();
+
+        document.getElementById("status").textContent =
+            `Data loaded successfully: ${salesData.length} sales transactions, ${enquiryData.length} customer enquiries and ${invoiceData.length} invoices.`;
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("status").textContent =
+            "Unable to load dashboard data: " + error.message +
+            " Check that the four CSV files and index.html are in the repository root, and open the dashboard through GitHub Pages.";
+    }
+}
+
+loadData();
+</script>
+
+</body>
+</html>
