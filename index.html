@@ -794,6 +794,7 @@ function renderRevenueChart(rows) {
     });
 }
 
+/* REVENUE BY PRODUCT — EXPLICIT SOLID COLOURS */
 function renderProductChart(rows) {
     const groups = groupBy(
         rows,
@@ -806,7 +807,7 @@ function renderProductChart(rows) {
     );
 
     const colors = labels.map(label =>
-        PRODUCT_COLORS[label] || "#8da3bf"
+        PRODUCT_COLORS[label.trim()] || "#8da3bf"
     );
 
     createChart("productChart", {
@@ -816,10 +817,10 @@ function renderProductChart(rows) {
             datasets: [{
                 label: "Revenue",
                 data: labels.map(label => groups[label]),
-                backgroundColor: colors.map(color => color + "dd"),
+                backgroundColor: colors,
                 hoverBackgroundColor: colors,
                 borderColor: colors,
-                borderWidth: 1,
+                borderWidth: 2,
                 borderRadius: 8,
                 borderSkipped: false,
                 barPercentage: .68,
@@ -831,7 +832,9 @@ function renderProductChart(rows) {
             indexAxis: "y",
             plugins: {
                 ...chartDefaults.plugins,
-                legend: { display: false },
+                legend: {
+                    display: false
+                },
                 tooltip: {
                     ...chartDefaults.plugins.tooltip,
                     callbacks: {
